@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wesly Hello Tamba · Data Analyst</title>
+<meta name="description" content="Portfolio de Wesly Hello Tamba, Data Analyst à Kinshasa : pipelines de données automatisés, tableaux de bord Power BI, Python, SQL, n8n, et BiblioMap RDC.">
+<meta property="og:title" content="Wesly Hello Tamba · Data Analyst">
+<meta property="og:description" content="Pipelines automatisés, tableaux de bord et produits data pensés pour la RDC.">
+<meta property="og:image" content="https://westor10.github.io/assets/bibliomap.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230f2a3a'/><text x='16' y='22' font-family='Arial' font-weight='700' font-size='15' text-anchor='middle' fill='%23f2b134'>WH</text></svg>">
+<style>
+:root {
+  --encre: #0f1f2b;
+  --encre-2: #3b4b57;
+  --doux: #66757f;
+  --fond: #f6f4ef;
+  --carte: #ffffff;
+  --ligne: #e3ded3;
+  --nuit: #0f2a3a;
+  --sarcelle: #1f8a8a;
+  --ambre: #f2b134;
+  --rayon: 14px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--fond); color: var(--encre);
+  font: 16px/1.6 "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+}
+a { color: var(--sarcelle); }
+img { max-width: 100%; display: block; }
+.contenu { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+
+/* Navigation */
+nav {
+  position: sticky; top: 0; z-index: 10; backdrop-filter: blur(8px);
+  background: rgba(15, 42, 58, .92); color: #fff;
+}
+nav .contenu { display: flex; align-items: center; justify-content: space-between; height: 58px; }
+nav .logo { font-weight: 700; letter-spacing: .3px; color: #fff; text-decoration: none; }
+nav .logo span { color: var(--ambre); }
+nav ul { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; }
+nav ul a { color: #d7e3ea; text-decoration: none; font-size: 15px; }
+nav ul a:hover { color: #fff; }
+
+/* En-tête */
+header.hero { background: var(--nuit); color: #fff; padding: 72px 0 84px; position: relative; overflow: hidden; }
+header.hero::after {
+  content: ""; position: absolute; right: -120px; top: -80px; width: 420px; height: 420px;
+  border-radius: 50%; background: radial-gradient(circle, rgba(242,177,52,.22), transparent 65%);
+}
+.surtitre { color: var(--ambre); font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; font-size: 13px; }
+.hero h1 { font-size: clamp(34px, 5.4vw, 54px); line-height: 1.1; margin: 10px 0 18px; }
+.hero p.accroche { font-size: 19px; color: #cfdde5; max-width: 680px; margin: 0 0 30px; }
+.boutons { display: flex; flex-wrap: wrap; gap: 12px; }
+.bouton {
+  display: inline-block; padding: 11px 20px; border-radius: 10px; font-weight: 600;
+  text-decoration: none; font-size: 15px; transition: transform .15s;
+}
+.bouton:hover { transform: translateY(-2px); }
+.bouton.plein { background: var(--ambre); color: var(--nuit); }
+.bouton.contour { border: 1.5px solid #5d7a8a; color: #fff; }
+.chiffres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 48px; max-width: 720px; }
+.chiffres div { border-left: 3px solid var(--sarcelle); padding-left: 14px; }
+.chiffres b { display: block; font-size: 26px; color: #fff; }
+.chiffres span { color: #a9bcc7; font-size: 14px; }
+
+/* Sections */
+section { padding: 72px 0 24px; }
+h2 { font-size: 30px; margin: 0 0 8px; }
+.intro-section { color: var(--doux); margin: 0 0 34px; max-width: 700px; }
+
+/* Projets */
+.projet {
+  display: grid; grid-template-columns: 1.05fr 1fr; gap: 0; background: var(--carte);
+  border: 1px solid var(--ligne); border-radius: var(--rayon); overflow: hidden; margin-bottom: 28px;
+  box-shadow: 0 1px 2px rgba(15,31,43,.04);
+}
+.projet.inverse { grid-template-columns: 1fr 1.05fr; }
+.projet.inverse .visuel { order: 2; }
+.visuel { background: #e9eef1; display: flex; flex-direction: column; justify-content: center; min-height: 260px; }
+.visuel img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+.galerie { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: #d9dee2; height: 100%; }
+.galerie img:first-child { grid-column: 1 / -1; }
+.texte { padding: 28px 30px; }
+.etiquette { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; color: var(--sarcelle); }
+.etiquette.vedette { color: #b5780b; }
+.projet h3 { font-size: 23px; margin: 6px 0 4px; }
+.projet .question { color: var(--encre-2); font-style: italic; margin: 0 0 14px; }
+.projet ul.points { margin: 0 0 16px; padding-left: 18px; color: var(--encre-2); }
+.projet ul.points li { margin-bottom: 5px; }
+.outils { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+.outils span { background: #eef3f5; color: #2c4654; border-radius: 6px; padding: 3px 9px; font-size: 13px; }
+.liens { display: flex; flex-wrap: wrap; gap: 16px; font-weight: 600; font-size: 15px; }
+.liens a { text-decoration: none; }
+.liens a:hover { text-decoration: underline; }
+.note { font-size: 13px; color: var(--doux); }
+.vide {
+  height: 100%; min-height: 260px; display: flex; align-items: center; justify-content: center; flex-direction: column;
+  background: linear-gradient(135deg, #12384c, #1f8a8a); color: #fff; text-align: center; padding: 20px;
+}
+.vide b { font-size: 46px; line-height: 1; }
+.vide span { opacity: .85; margin-top: 8px; }
+
+/* Petites cartes */
+.grille { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.mini { background: var(--carte); border: 1px solid var(--ligne); border-radius: var(--rayon); padding: 20px 22px; }
+.mini h4 { margin: 4px 0 6px; font-size: 17px; }
+.mini p { margin: 0 0 10px; color: var(--encre-2); font-size: 15px; }
+
+/* Compétences */
+.competences { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.bloc { background: var(--carte); border: 1px solid var(--ligne); border-radius: var(--rayon); padding: 20px; }
+.bloc h4 { margin: 0 0 10px; font-size: 16px; color: var(--nuit); }
+.bloc ul { margin: 0; padding-left: 18px; color: var(--encre-2); font-size: 15px; }
+
+/* Démarche */
+.demarche { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.demarche div { border-top: 3px solid var(--ambre); padding-top: 12px; }
+.demarche h4 { margin: 0 0 6px; }
+.demarche p { margin: 0; color: var(--encre-2); font-size: 15px; }
+
+/* Contact */
+.contact { background: var(--nuit); color: #fff; border-radius: var(--rayon); padding: 44px; text-align: center; margin: 40px 0 60px; }
+.contact h2 { color: #fff; }
+.contact p { color: #cfdde5; max-width: 560px; margin: 6px auto 24px; }
+footer { text-align: center; color: var(--doux); font-size: 13px; padding: 0 0 36px; }
+
+@media (max-width: 860px) {
+  nav ul { display: none; }
+  .projet, .projet.inverse { grid-template-columns: 1fr; }
+  .projet.inverse .visuel { order: 0; }
+  .grille, .competences, .demarche { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+  .grille, .competences, .demarche, .chiffres { grid-template-columns: 1fr; }
+  .texte { padding: 22px; }
+  .contact { padding: 30px 20px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="contenu">
+    <a class="logo" href="#">Wesly <span>Hello Tamba</span></a>
+    <ul>
+      <li><a href="#projets">Projets</a></li>
+      <li><a href="#competences">Compétences</a></li>
+      <li><a href="#demarche">Démarche</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="contenu">
+    <div class="surtitre">Data Analyst · Kinshasa, RDC</div>
+    <h1>Des données dispersées<br>aux décisions utiles.</h1>
+    <p class="accroche">Je construis des pipelines de données automatisés, des tableaux de bord et des produits pensés pour le contexte congolais : devises, crédit, mines, distribution, et accès aux livres avec <strong>BiblioMap RDC</strong>.</p>
+    <div class="boutons">
+      <a class="bouton plein" href="#projets">Voir mes projets</a>
+      <a class="bouton contour" href="mailto:hellowesly@gmail.com">Me contacter</a>
+      <a class="bouton contour" href="https://github.com/Westor10" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="chiffres">
+      <div><b>6</b><span>projets data de bout en bout</span></div>
+      <div><b>Python · SQL · BI</b><span>formation Data Analyst, Kadea Academy (2026)</span></div>
+      <div><b>1 produit</b><span>fondateur de BiblioMap RDC, en ligne</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="contenu">
+
+<section id="projets">
+  <h2>Projets</h2>
+  <p class="intro-section">Chaque projet part d'une question métier précise. Pour chacun : le problème, ce que j'ai construit, et ce que ça change.</p>
+
+  <!-- BiblioMap -->
+  <article class="projet">
+    <div class="visuel"><img src="assets/bibliomap.png" alt="Page de recherche de BiblioMap RDC : livres trouvés et carte des bibliothèques de Kinshasa" loading="lazy"></div>
+    <div class="texte">
+      <span class="etiquette vedette">Produit · Fondateur</span>
+      <h3>BiblioMap RDC</h3>
+      <p class="question">Comment trouver un livre à Kinshasa sans faire le tour de toutes les bibliothèques ?</p>
+      <ul class="points">
+        <li>Plateforme web légère, pensée pour le téléphone : recherche par titre, auteur ou domaine, <strong>carte</strong> des bibliothèques et librairies qui ont le livre, prix, horaires et <strong>réservation</strong> (retrait sous 48 h).</li>
+        <li><strong>Assistant IA</strong> qui recommande des livres uniquement dans le catalogue, et <strong>numérisation par photo</strong> des registres des partenaires. La clé d'API reste côté serveur.</li>
+        <li>Enquête auprès de 150 étudiants et de 7 bibliothèques et librairies. Prochaine étape : pilote avec 5 bibliothèques et 2 librairies.</li>
+      </ul>
+      <div class="outils"><span>HTML / JavaScript</span><span>Netlify Functions</span><span>API Claude</span><span>Google Apps Script</span><span>Enquête terrain</span></div>
+      <div class="liens"><a href="https://bibliomap-rdc.netlify.app" target="_blank" rel="noopener">Voir le prototype en ligne →</a></div>
+    </div>
+  </article>
+
+  <!-- Kadea Finance -->
+  <article class="projet inverse">
+    <div class="visuel"><img src="assets/kadea_finance.png" alt="Tableau de bord Kadea Finance : taux USD/CDF du jour, prévision à 7 jours, écart entre agences et évolution comparée des devises" loading="lazy"></div>
+    <div class="texte">
+      <span class="etiquette">Pipeline automatisé · Python + n8n</span>
+      <h3>Kadea Finance : l'observatoire des devises</h3>
+      <p class="question">Chaque matin à 6 h, sans intervention humaine : quel est le taux du CDF, et faut-il s'inquiéter ?</p>
+      <ul class="points">
+        <li>Pipeline ETL en 5 blocs : extraction résiliente (reprise sur erreur, repli hors ligne), <strong>contrat de données bloquant</strong> de 14 règles, chargement idempotent, bulletin envoyé par <strong>n8n</strong> sur Gmail.</li>
+        <li>Alertes justifiées (z-score sur 30 jours, écart Goma/Kinshasa au-delà de 1,5 %) et modèle de prévision à 7 jours, comparé honnêtement à la référence naïve : il ne la bat pas, et le rapport le dit.</li>
+        <li>Le pipeline a repéré qu'une source officielle ne publie plus l'inflation de la RDC depuis 2016, et l'exclut au lieu de la comparer à 2026.</li>
+      </ul>
+      <div class="outils"><span>Python</span><span>pandas</span><span>scikit-learn</span><span>Plotly</span><span>SQLite</span><span>n8n</span><span>Docker</span><span>pytest</span></div>
+      <div class="liens">
+        <a href="https://westor10.github.io/kadea-finance/output/dashboard.html" target="_blank" rel="noopener">Tableau de bord interactif →</a>
+        <a href="https://github.com/Westor10/kadea-finance" target="_blank" rel="noopener">Code →</a>
+      </div>
+    </div>
+  </article>
+
+  <!-- Observatoire crédit -->
+  <article class="projet">
+    <div class="visuel">
+      <div class="galerie">
+        <img src="assets/observatoire_2.jpg" alt="Power BI : carte des 26 provinces de la RDC colorée par montant à risque PAR 30" loading="lazy">
+        <img src="assets/observatoire_1.jpg" alt="Power BI : vue d'ensemble du portefeuille de crédit" loading="lazy">
+        <img src="assets/observatoire_3.jpg" alt="Power BI : page d'aide à la décision crédit" loading="lazy">
+      </div>
+    </div>
+    <div class="texte">
+      <span class="etiquette">Décision crédit · Power BI + n8n</span>
+      <h3>Kadea Observatoire : scoring crédit</h3>
+      <p class="question">À quel client accorder un crédit, à quel plafond, et comment traiter chaque jour les nouvelles demandes sans refaire l'analyse ?</p>
+      <ul class="points">
+        <li>ETL avec triple repli, base SQLite (5 tables, vues PAR 30 et passage en perte), <strong>pseudonymisation</strong> des clients.</li>
+        <li>Scorecard <strong>Approuver / Revoir / Refuser</strong> avec plafond, testée sur les cas limites ; modèles de régression logistique et arbre comparés à une référence.</li>
+        <li>Flux automatisé : formulaire Google → <strong>n8n</strong> → service de scoring Python → décision dans Google Sheets et e-mail à l'analyste. Tableau de bord Power BI avec carte des 26 provinces.</li>
+      </ul>
+      <div class="outils"><span>Python</span><span>SQL / SQLite</span><span>Power BI</span><span>DAX</span><span>n8n</span><span>Google Sheets</span></div>
+      <p class="note">Dépôt privé (Kadea Academy) : démonstration sur demande. Données synthétiques calibrées sur un jeu public (Zenodo, CC BY 4.0).</p>
+    </div>
+  </article>
+
+  <!-- Petits projets -->
+  <div class="grille">
+    <div class="mini">
+      <img src="assets/crg_mld.png" alt="Modèle logique de données de Congo Resource Gold" loading="lazy" style="height:150px;object-fit:cover;object-position:top;border-radius:8px;margin-bottom:12px;width:100%">
+      <span class="etiquette">SQL · Power BI · Mines</span>
+      <h4>Congo Resource Gold</h4>
+      <p>Performance opérationnelle de sites de cuivre et cobalt (Lualaba, Haut-Katanga) : requêtes SQL de KPI, puis rapport Power BI branché sur la base.</p>
+      <div class="liens"><a href="https://github.com/kadea-academy-learners/module-2-projet-capstone-congo-resource-gold-Westor10" target="_blank" rel="noopener">Voir le projet →</a></div>
+    </div>
+    <div class="mini">
+      <img src="assets/runwin.png" alt="Tableau de bord Power BI des ventes de Run &amp; Win RDC" loading="lazy" style="height:150px;object-fit:cover;object-position:top left;border-radius:8px;margin-bottom:12px;width:100%">
+      <span class="etiquette">SQL · Power BI · Distribution</span>
+      <h4>Run &amp; Win RDC</h4>
+      <p>Tableau de bord des ventes 2023-2025 d'un réseau de magasins de sport : chiffre d'affaires par mois, ville et magasin, avec filtres.</p>
+      <div class="liens"><a href="https://github.com/kadea-academy-learners/exercice-2-5-dashboard-power-bi-sql-run-and-win-rdc-Westor10" target="_blank" rel="noopener">Voir le projet →</a></div>
+    </div>
+    <div class="mini">
+      <div class="vide" style="height:150px;min-height:0;border-radius:8px;margin-bottom:12px"><b>📶</b><span>Churn &amp; pannes réseau</span></div>
+      <span class="etiquette">Excel · Power BI · Télécom</span>
+      <h4>Kadea Telco</h4>
+      <p>Nettoyage et croisement de dizaines de classeurs clients et de journaux réseau pour expliquer les pannes, les pertes par région et le churn.</p>
+      <div class="liens"><a href="https://github.com/kadea-academy-learners/da-module-1-projet-capstone-kadea-telco-Westor10" target="_blank" rel="noopener">Voir le projet →</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="competences">
+  <h2>Compétences</h2>
+  <p class="intro-section">Les outils que j'utilise dans mes projets, de la collecte à la décision.</p>
+  <div class="competences">
+    <div class="bloc"><h4>Analyse &amp; code</h4><ul><li>Python, pandas, NumPy</li><li>scikit-learn (régression, classification)</li><li>Jupyter, pytest</li><li>JavaScript</li></ul></div>
+    <div class="bloc"><h4>Données</h4><ul><li>SQL : modélisation MCD / MLD, jointures, vues</li><li>SQLite, bases relationnelles</li><li>API ouvertes (Banque mondiale, taux de change)</li><li>Contrôle qualité des données</li></ul></div>
+    <div class="bloc"><h4>Visualisation</h4><ul><li>Power BI, DAX, Power Query</li><li>Matplotlib</li><li>Plotly (graphiques interactifs)</li><li>Excel avancé</li><li>Cartes (GeoJSON, provinces RDC)</li></ul></div>
+    <div class="bloc"><h4>Automatisation</h4><ul><li>n8n (déclencheurs, routage, Gmail, Sheets)</li><li>Docker</li><li>Google Apps Script</li><li>Git &amp; GitHub, Netlify</li></ul></div>
+  </div>
+</section>
+
+<section id="demarche">
+  <h2>Ma démarche</h2>
+  <p class="intro-section">Ce qui revient dans tous mes projets.</p>
+  <div class="demarche">
+    <div><h4>Partir de la décision</h4><p>Un graphique répond à une question, et une phrase de conclusion dit ce qu'elle change pour l'entreprise.</p></div>
+    <div><h4>Ne pas faire confiance aux données</h4><p>Contrats de données, tests et contrôles à l'entrée : une donnée douteuse bloque le flux au lieu d'arriver dans un rapport.</p></div>
+    <div><h4>Dire les limites</h4><p>Un modèle qui ne bat pas la référence, une source périmée, des données simulées : je le dis plutôt que de gonfler un score.</p></div>
+  </div>
+</section>
+
+<div class="contact" id="contact">
+  <h2>Travaillons ensemble</h2>
+  <p>Une question sur un projet, une opportunité Data Analyst ou un partenariat avec BiblioMap RDC ? Le plus simple : un e-mail.</p>
+  <div class="boutons" style="justify-content:center">
+    <a class="bouton plein" href="mailto:hellowesly@gmail.com">hellowesly@gmail.com</a>
+    <a class="bouton contour" href="https://github.com/Westor10" target="_blank" rel="noopener">github.com/Westor10</a>
+  </div>
+</div>
+
+</main>
+<footer>© 2026 Wesly Hello Tamba · Kinshasa</footer>
+</body>
+</html>
